@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The `zoho_oauth` migration creates its table only when it is missing, so running it twice, or on a database that already
+  has the table, is safe. File name unchanged, so nothing runs again.
 - Test credentials are generated at run time with `TestCredentials` instead of being written into
   the tests as literals, which secret scanners reported as leaks. A new guard test,
   `tests/Architecture/NoLiteralCredentialsTest.php`, fails the suite if a literal credential is
