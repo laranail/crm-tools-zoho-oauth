@@ -13,6 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (Schema::hasTable('zoho_oauth')) {
+            return;
+        }
+
         Schema::create('zoho_oauth', function (Blueprint $table) {
             $table->id();
             $table->string('refresh_token')->index();
